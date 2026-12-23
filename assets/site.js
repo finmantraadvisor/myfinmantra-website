@@ -16,6 +16,11 @@
   /* Footer year */
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  /* Time-limited notices */
+  $$("[data-until]").forEach(function (el) {
+    el.hidden = new Date() > new Date(el.getAttribute("data-until") + "T23:59:59+05:30");
+  });
+
   /* ---------- Compliance due dates ---------- */
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   function events(from, days) {
